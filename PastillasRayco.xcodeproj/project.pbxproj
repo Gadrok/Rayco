@@ -1,0 +1,303 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D2540F51DD37FA06A177F8E8 /* AjustesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01A3CC47BA74EEE82A28A5A /* AjustesView.swift */; };
+		51CDC0CF9D038B27F9F22F8A /* Avisos.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52E5A1D0BE7134D6FB175C0 /* Avisos.swift */; };
+		FA033BABFD16007F727F1493 /* Firestore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE9AC606A2E746EFB26CB1B0 /* Firestore.swift */; };
+		0E9EF68D29183E9F6670A7D7 /* HistorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B05E0292CE80A47C6DFD11C2 /* HistorialView.swift */; };
+		5D24C0D9F7D95C92440AA952 /* Modelo.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4CD0C237666F8430453268 /* Modelo.swift */; };
+		B752D420BDBCCF1C9F906730 /* PastillasRaycoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2668293842EA51E45453C546 /* PastillasRaycoApp.swift */; };
+		42397A023C70DEFB40039597 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73E51224134049634B6C0370 /* Store.swift */; };
+		A426B799DFB3B94A1B7AAC70 /* TarjetaTurno.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBCD1D29B612F84422358105 /* TarjetaTurno.swift */; };
+		D4D4C9A906F20DAE1DE7F3ED /* Vistas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1BFE17B9D4EC39163862CE /* Vistas.swift */; };
+		A3CE876236AC257EA80D968D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9C60EC283D2697F9F2F1222A /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		7F6D01D6546BCD07518D8398 /* PastillasRayco.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PastillasRayco.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E01A3CC47BA74EEE82A28A5A /* AjustesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AjustesView.swift; sourceTree = "<group>"; };
+		F52E5A1D0BE7134D6FB175C0 /* Avisos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Avisos.swift; sourceTree = "<group>"; };
+		CE9AC606A2E746EFB26CB1B0 /* Firestore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Firestore.swift; sourceTree = "<group>"; };
+		B05E0292CE80A47C6DFD11C2 /* HistorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistorialView.swift; sourceTree = "<group>"; };
+		DE4CD0C237666F8430453268 /* Modelo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modelo.swift; sourceTree = "<group>"; };
+		2668293842EA51E45453C546 /* PastillasRaycoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PastillasRaycoApp.swift; sourceTree = "<group>"; };
+		73E51224134049634B6C0370 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		EBCD1D29B612F84422358105 /* TarjetaTurno.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TarjetaTurno.swift; sourceTree = "<group>"; };
+		7A1BFE17B9D4EC39163862CE /* Vistas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vistas.swift; sourceTree = "<group>"; };
+		9C60EC283D2697F9F2F1222A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F19D0420CD8F58529B9A7DD2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4F6F5CC3FCCF73F75AE9CCF4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2B731CEFC6751AAE0EC69B98 = {
+			isa = PBXGroup;
+			children = (
+				20F4BD606C0F6D1645AE4919 /* PastillasRayco */,
+				86024CAD1E83101D97359D73 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		86024CAD1E83101D97359D73 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7F6D01D6546BCD07518D8398 /* PastillasRayco.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		20F4BD606C0F6D1645AE4919 /* PastillasRayco */ = {
+			isa = PBXGroup;
+			children = (
+				E01A3CC47BA74EEE82A28A5A /* AjustesView.swift */,
+				F52E5A1D0BE7134D6FB175C0 /* Avisos.swift */,
+				CE9AC606A2E746EFB26CB1B0 /* Firestore.swift */,
+				B05E0292CE80A47C6DFD11C2 /* HistorialView.swift */,
+				DE4CD0C237666F8430453268 /* Modelo.swift */,
+				2668293842EA51E45453C546 /* PastillasRaycoApp.swift */,
+				73E51224134049634B6C0370 /* Store.swift */,
+				EBCD1D29B612F84422358105 /* TarjetaTurno.swift */,
+				7A1BFE17B9D4EC39163862CE /* Vistas.swift */,
+				9C60EC283D2697F9F2F1222A /* Assets.xcassets */,
+				F19D0420CD8F58529B9A7DD2 /* Info.plist */,
+			);
+			path = PastillasRayco;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* PastillasRayco */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 449CDAD090025738145986EB /* Build configuration list for PBXNativeTarget "PastillasRayco" */;
+			buildPhases = (
+				F2AB5FB218DA8B84623F4557 /* Sources */,
+				4F6F5CC3FCCF73F75AE9CCF4 /* Frameworks */,
+				55B558C7EF820E6E00E5993B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PastillasRayco;
+			productName = PastillasRayco;
+			productReference = 7F6D01D6546BCD07518D8398 /* PastillasRayco.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 16.0;
+						SystemCapabilities = {
+							com.apple.BackgroundModes = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = CE36D6306C17890370B358E3 /* Build configuration list for PBXProject "PastillasRayco" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				Base,
+			);
+			mainGroup = 2B731CEFC6751AAE0EC69B98;
+			productRefGroup = 86024CAD1E83101D97359D73 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* PastillasRayco */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		55B558C7EF820E6E00E5993B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3CE876236AC257EA80D968D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F2AB5FB218DA8B84623F4557 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D2540F51DD37FA06A177F8E8 /* AjustesView.swift in Sources */,
+				51CDC0CF9D038B27F9F22F8A /* Avisos.swift in Sources */,
+				FA033BABFD16007F727F1493 /* Firestore.swift in Sources */,
+				0E9EF68D29183E9F6670A7D7 /* HistorialView.swift in Sources */,
+				5D24C0D9F7D95C92440AA952 /* Modelo.swift in Sources */,
+				B752D420BDBCCF1C9F906730 /* PastillasRaycoApp.swift in Sources */,
+				42397A023C70DEFB40039597 /* Store.swift in Sources */,
+				A426B799DFB3B94A1B7AAC70 /* TarjetaTurno.swift in Sources */,
+				D4D4C9A906F20DAE1DE7F3ED /* Vistas.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		567A887258EFB128D2B7B662 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F6E13E434D454266E90D8854 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		311F378CF4B1FBC07A3FFB46 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PastillasRayco/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = es.fjhr.rayco.pastillas;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		EA3A3A0F81F745597E3134C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PastillasRayco/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = es.fjhr.rayco.pastillas;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CE36D6306C17890370B358E3 /* Build configuration list for PBXProject "PastillasRayco" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				567A887258EFB128D2B7B662 /* Debug */,
+				F6E13E434D454266E90D8854 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		449CDAD090025738145986EB /* Build configuration list for PBXNativeTarget "PastillasRayco" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				311F378CF4B1FBC07A3FFB46 /* Debug */,
+				EA3A3A0F81F745597E3134C2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

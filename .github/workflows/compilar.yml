@@ -1,0 +1,16 @@
+# Alternativa sin instalar Xcode: sube esta carpeta a un repositorio de GitHub,
+# ve a la pestaña Actions, ejecuta "Compilar IPA" y descarga el artefacto Rayco-ipa.
+name: Compilar IPA
+on:
+  workflow_dispatch:
+jobs:
+  compilar:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar sin firmar
+        run: ./generar_ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rayco-ipa
+          path: Rayco.ipa

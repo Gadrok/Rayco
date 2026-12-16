@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Solo se puede acceder conociendo la clave secreta del hogar (40 caracteres, la genera la app).
+    match /hogares/{hogar}/tomas/{toma} {
+      allow read, delete: if hogar.size() >= 32;
+      allow create, update: if hogar.size() >= 32
+        && request.resource.data.keys().hasOnly(['fecha', 'turno', 'medicamento', 'dadoPor', 'hora']);
+    }
+  }
+}
