@@ -36,6 +36,7 @@ struct SeccionTurno: View {
         } header: {
             CabeceraTurno(estado: estado)
         }
+        .headerProminence(.increased)
         .sensoryFeedback(trigger: pulsos) { _, _ in tipoPulso }
         .confirmationDialog(aDesmarcar.map { "¿Desmarcar \($0.nombre)?" } ?? "",
                             isPresented: Binding(get: { aDesmarcar != nil },
@@ -137,9 +138,14 @@ struct CabeceraTurno: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline) {
-                Label(estado.turno.titulo, systemImage: estado.turno.icono)
-                    .font(.title3.bold())
-                    .foregroundStyle(.primary)
+                Label {
+                    Text(estado.turno.titulo)
+                        .foregroundStyle(Color.primary)
+                } icon: {
+                    Image(systemName: estado.turno.icono)
+                        .foregroundStyle(estado.completo ? Color.green : (estado.atrasado ? Color.orange : Color.accentColor))
+                }
+                .font(.title3.bold())
                 Spacer(minLength: 8)
                 if estado.completo {
                     Image(systemName: "checkmark.seal.fill")

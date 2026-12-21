@@ -257,9 +257,11 @@ struct BienvenidaView: View {
         Form {
             Section {
                 VStack(spacing: 10) {
-                    Image(systemName: "pawprint.circle.fill")
-                        .font(.system(size: tamanoIcono))
-                        .foregroundStyle(.tint)
+                    Image("Perro")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: tamanoIcono * 1.6, height: tamanoIcono * 1.6)
+                        .clipShape(RoundedRectangle(cornerRadius: tamanoIcono * 0.36, style: .continuous))
                         .accessibilityHidden(true)
                     Text("Pastillas de Rayco")
                         .font(.largeTitle.bold())

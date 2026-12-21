@@ -9,6 +9,8 @@ DESTINO="$2"
 PREFIJO="$3"
 BUNDLE="es.fjhr.rayco.pastillas"
 mkdir -p "$DESTINO"
+DIAGNOSTICO="$DESTINO/diagnostico"
+mkdir -p "$DIAGNOSTICO"
 
 UDID="${SIMULADOR_UDID:-$(ci/simulador.sh)}"
 xcrun simctl boot "$UDID" 2>/dev/null || true
@@ -27,10 +29,24 @@ for apariencia in light dark; do
       argumentos+=(-demo YES -nombre Fernando)
     fi
     xcrun simctl launch "$UDID" "$BUNDLE" "${argumentos[@]}" >/dev/null
-    sleep 6
-    archivo="$DESTINO/${PREFIJO}_${pantalla}_$( [ "$apariencia" = light ] && echo claro || echo oscuro ).png"
+    sleep 8
+    nombre="${PREFIJO}_${pantalla}_$( [ "$apariencia" = light ] && echo claro || echo oscuro )"
+    archivo="$DESTINO/$nombre.png"
     xcrun simctl io "$UDID" screenshot "$archivo" >/dev/null
     echo "Captura: $archivo"
+    # Diagnóstico: estado del proceso y pila del hilo principal (por si la app se queda bloqueada).
+    pid=$(pgrep -f "PastillasRayco.app/PastillasRayco" | head -1 || true)
+    if [ -n "$pid" ]; then
+      echo "  proceso $pid en marcha"
+      sample "$pid" 2 -file "$DIAGNOSTICO/$nombre.sample.txt" >/dev/null 2>&1 || true
+    else
+      echo "  la app NO está en marcha"
+    fi
+    sleep 6
+    xcrun simctl io "$UDID" screenshot "$DIAGNOSTICO/$nombre.tarde.png" >/dev/null
     xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
   done
 done
+
+cp ~/Library/Logs/DiagnosticReports/PastillasRayco* "$DIAGNOSTICO/" 2>/dev/null || true
+ls "$DIAGNOSTICO"
