@@ -1,13 +1,88 @@
-# Alternativa sin instalar Xcode: sube esta carpeta a un repositorio de GitHub,
-# ve a la pestaña Actions, ejecuta "Compilar IPA" y descarga el artefacto Rayco-ipa.
 name: Compilar IPA
 on:
+  push:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compilar-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  compilar:
-    runs-on: macos-latest
+  pruebas:
+    name: Pruebas y capturas
+    runs-on: macos-26
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Elegir Xcode
+        run: ci/elegir_xcode.sh
+      - name: Elegir simulador
+        run: echo "SIMULADOR_UDID=$(ci/simulador.sh)" >> "$GITHUB_ENV"
+      - name: Compilar para pruebas
+        run: |
+          xcodebuild build-for-testing \
+            -project PastillasRayco.xcodeproj -scheme PastillasRayco \
+            -destination "id=$SIMULADOR_UDID" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Ejecutar pruebas
+        run: |
+          xcodebuild test-without-building \
+            -project PastillasRayco.xcodeproj -scheme PastillasRayco \
+            -destination "id=$SIMULADOR_UDID" -derivedDataPath build \
+            -resultBundlePath resultados/Pruebas.xcresult
+      - name: Capturas de la versión nueva
+        if: always()
+        run: ci/capturas.sh build/Build/Products/Debug-iphonesimulator/PastillasRayco.app capturas despues
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Capturas-despues
+          path: capturas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Resultados-pruebas
+          path: resultados
+
+  antes:
+    name: Capturas de la versión anterior
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar la versión de main con datos de ejemplo
+        run: |
+          git fetch --depth=1 origin main
+          mkdir antes
+          git --work-tree=antes checkout origin/main -- .
+          cd antes && patch -p1 < ../ci/antes_capturas.patch
+      - name: Elegir Xcode
+        run: ci/elegir_xcode.sh
+      - name: Compilar la versión anterior para el simulador
+        run: |
+          echo "SIMULADOR_UDID=$(ci/simulador.sh)" >> "$GITHUB_ENV"
+          cd antes
+          xcodebuild build -project PastillasRayco.xcodeproj -scheme PastillasRayco \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ../build-antes CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Capturas
+        run: ci/capturas.sh build-antes/Build/Products/Debug-iphonesimulator/PastillasRayco.app capturas antes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Capturas-antes
+          path: capturas
+
+  ipa:
+    name: IPA sin firmar
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Elegir Xcode
+        run: ci/elegir_xcode.sh
       - name: Compilar sin firmar
         run: ./generar_ipa.sh
       - uses: actions/upload-artifact@v4

@@ -1,0 +1,87 @@
+diff --git a/PastillasRayco/Avisos.swift b/PastillasRayco/Avisos.swift
+index 37c0665..8a1b221 100644
+--- a/PastillasRayco/Avisos.swift
++++ b/PastillasRayco/Avisos.swift
+@@ -7,6 +7,7 @@ enum Avisos {
+     private static let diasProgramados = 7
+ 
+     static func pedirPermiso() {
++        if UserDefaults.standard.bool(forKey: "capturas") { return }
+         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
+     }
+ 
+diff --git a/PastillasRayco/Store.swift b/PastillasRayco/Store.swift
+index 671d389..6a8890c 100644
+--- a/PastillasRayco/Store.swift
++++ b/PastillasRayco/Store.swift
+@@ -23,6 +23,13 @@ final class Store: ObservableObject {
+     private let diasHistorial = 14
+ 
+     init() {
++        if UserDefaults.standard.bool(forKey: "demo") {
++            grupo = Grupo(proyecto: "rayco-demo", secreto: String(repeating: "x", count: 40))
++            estado = .listo
++            ultimaSync = Date()
++            tomas = Store.tomasDemo()
++            return
++        }
+         if let g = Grupo.guardado, !nombre.isEmpty {
+             grupo = g
+             api = Firestore(grupo: g)
+@@ -205,3 +212,30 @@ final class Store: ObservableObject {
+         """
+     }
+ }
++
++
++// Solo para las capturas de pantalla de la versión anterior (no forma parte de la app).
++extension Store {
++    static func tomasDemo() -> [String: Toma] {
++        let cal = Calendar.current
++        var r: [String: Toma] = [:]
++        for offset in 0..<14 {
++            guard let dia = cal.date(byAdding: .day, value: -offset, to: cal.startOfDay(for: Date())) else { continue }
++            let fecha = Fechas.clave(de: dia)
++            for turno in Turno.allCases {
++                if offset == 0 && turno == .noche { continue }
++                if offset == 3 && turno == .noche { continue }
++                for (i, med) in turno.medicamentos.enumerated() {
++                    if offset == 0 && turno == .mediodia && i > 0 { continue }
++                    if offset == 5 && turno == .mediodia && i > 0 { continue }
++                    let quien = (offset + (Turno.allCases.firstIndex(of: turno) ?? 0)) % 2 == 0 ? "Maite" : "Fernando"
++                    let persona = offset == 0 ? (turno == .manana ? "Maite" : "Fernando") : quien
++                    let hora = cal.date(byAdding: .minute, value: Ajustes.minutos(turno) + 4, to: dia) ?? dia
++                    let t = Toma(fecha: fecha, turno: turno, medicamento: med, dadoPor: persona, hora: hora)
++                    r[t.id] = t
++                }
++            }
++        }
++        return r
++    }
++}
+diff --git a/PastillasRayco/Vistas.swift b/PastillasRayco/Vistas.swift
+index feafd8b..f548c17 100644
+--- a/PastillasRayco/Vistas.swift
++++ b/PastillasRayco/Vistas.swift
+@@ -184,8 +184,9 @@ struct BienvenidaView: View {
+ 
+ struct PrincipalView: View {
+     @EnvironmentObject private var store: Store
+-    @State private var mostrarAjustes = false
+-    @State private var mostrarHistorial = false
++    @State private var mostrarAjustes = UserDefaults.standard.string(forKey: "pantalla") == "ajustes"
++    @State private var mostrarHistorial = UserDefaults.standard.string(forKey: "pantalla") == "calendario"
++    @State private var mostrarDia = UserDefaults.standard.string(forKey: "pantalla") == "dia"
+     @AppStorage("invitacionOculta") private var invitacionOculta = false
+     private let reloj = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
+ 
+@@ -221,6 +222,9 @@ struct PrincipalView: View {
+             }
+             .sheet(isPresented: $mostrarAjustes) { AjustesView().environmentObject(store) }
+             .sheet(isPresented: $mostrarHistorial) { HistorialView().environmentObject(store) }
++            .sheet(isPresented: $mostrarDia) {
++                NavigationStack { DiaView(fecha: Fechas.ultimosDias(2)[1]) }.environmentObject(store)
++            }
+             .onReceive(reloj) { _ in Task { await store.refrescar() } }
+         }
+     }
