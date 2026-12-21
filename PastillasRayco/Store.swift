@@ -464,12 +464,9 @@ final class Store: ObservableObject {
         }
 
         let monitor = NWPathMonitor()
-        var conectado = true
+        let estadoRed = EstadoRed()
         monitor.pathUpdateHandler = { [weak self] ruta in
-            let ahora = ruta.status == .satisfied
-            let recuperada = ahora && !conectado
-            conectado = ahora
-            guard recuperada else { return }
+            guard estadoRed.cambiar(conectado: ruta.status == .satisfied) else { return }
             Task { @MainActor in await self?.sincronizar() }
         }
         monitor.start(queue: DispatchQueue(label: "es.fjhr.rayco.red"))
@@ -488,5 +485,20 @@ final class Store: ObservableObject {
 
         (o toca este enlace con la app instalada: \(grupo.enlace))
         """
+    }
+}
+
+/// Recuerda si había conexión, para sincronizar solo cuando se recupera.
+private final class EstadoRed: @unchecked Sendable {
+    private let cerrojo = NSLock()
+    private var conectado = true
+
+    /// Devuelve true si la conexión acaba de volver.
+    func cambiar(conectado ahora: Bool) -> Bool {
+        cerrojo.lock()
+        defer { cerrojo.unlock() }
+        let recuperada = ahora && !conectado
+        conectado = ahora
+        return recuperada
     }
 }
