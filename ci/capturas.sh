@@ -29,21 +29,19 @@ for apariencia in light dark; do
       argumentos+=(-demo YES -nombre Fernando)
     fi
     xcrun simctl launch "$UDID" "$BUNDLE" "${argumentos[@]}" >/dev/null
-    sleep 8
+    # El simulador de GitHub Actions puede tardar en mostrar la app la primera vez tras instalarla.
+    sleep 14
     nombre="${PREFIJO}_${pantalla}_$( [ "$apariencia" = light ] && echo claro || echo oscuro )"
     archivo="$DESTINO/$nombre.png"
     xcrun simctl io "$UDID" screenshot "$archivo" >/dev/null
     echo "Captura: $archivo"
-    # Diagnóstico: estado del proceso y pila del hilo principal (por si la app se queda bloqueada).
+    # Diagnóstico: si la app no está en marcha o se queda bloqueada, se guarda su pila.
     pid=$(pgrep -f "PastillasRayco.app/PastillasRayco" | head -1 || true)
     if [ -n "$pid" ]; then
-      echo "  proceso $pid en marcha"
-      sample "$pid" 2 -file "$DIAGNOSTICO/$nombre.sample.txt" >/dev/null 2>&1 || true
+      sample "$pid" 1 -file "$DIAGNOSTICO/$nombre.sample.txt" >/dev/null 2>&1 || true
     else
-      echo "  la app NO está en marcha"
+      echo "  AVISO: la app no está en marcha"
     fi
-    sleep 6
-    xcrun simctl io "$UDID" screenshot "$DIAGNOSTICO/$nombre.tarde.png" >/dev/null
     xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
   done
 done
