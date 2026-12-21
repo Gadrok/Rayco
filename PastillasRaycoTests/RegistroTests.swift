@@ -44,10 +44,12 @@ struct RegistroTests {
         var r = Registro()
         let t = toma(dia, .manana, .cardalis, por: "Fernando")
         r.poner([t])
-        #expect(r.quitar(t.id))
+        let quitada = r.quitar(t.id)
+        #expect(quitada)
         #expect(r.pendientes.isEmpty)
         #expect(r.visibles[t.id] == nil)
-        #expect(!r.quitar(t.id))
+        let otraVez = r.quitar(t.id)
+        #expect(!otraVez)
     }
 
     @Test("Desmarcar algo que está en camino añade un borrado detrás")
@@ -56,7 +58,8 @@ struct RegistroTests {
         let t = toma(dia, .manana, .cardalis, por: "Fernando")
         r.poner([t])
         let enCamino = r.pendientes[0].id
-        #expect(r.quitar(t.id, enviando: enCamino))
+        let quitada = r.quitar(t.id, enviando: enCamino)
+        #expect(quitada)
         #expect(r.pendientes.count == 2)
         #expect(r.visibles[t.id] == nil)
     }

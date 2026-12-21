@@ -45,22 +45,28 @@ struct FilaDia: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(Fechas.diaLegible(fecha, ahora: ahora))
                 .font(.headline)
-            HStack(spacing: 16) {
-                ForEach(estados, id: \.turno) { estado in
-                    HStack(spacing: 4) {
-                        Image(systemName: estado.turno.icono)
-                            .foregroundStyle(.secondary)
-                        Image(systemName: icono(estado))
-                            .foregroundStyle(color(estado))
-                    }
-                    .font(.subheadline)
-                }
+            // Con letra muy grande, los tres turnos pasan a ir uno debajo de otro.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 16) { indicadores(estados) }
+                VStack(alignment: .leading, spacing: 4) { indicadores(estados) }
             }
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Fechas.diaLegible(fecha, ahora: ahora))
         .accessibilityValue(estados.map(textoAccesible).joined(separator: ", "))
+    }
+
+    private func indicadores(_ estados: [EstadoTurno]) -> some View {
+        ForEach(estados, id: \.turno) { estado in
+            HStack(spacing: 4) {
+                Image(systemName: estado.turno.icono)
+                    .foregroundStyle(.secondary)
+                Image(systemName: icono(estado))
+                    .foregroundStyle(color(estado))
+            }
+            .font(.subheadline)
+        }
     }
 
     private func icono(_ e: EstadoTurno) -> String {
