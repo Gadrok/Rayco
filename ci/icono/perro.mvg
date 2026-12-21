@@ -1,108 +1,105 @@
 viewbox 0 0 1024 1024
-# Cuerpo y pecho
+
+# Perro lobo herreño feliz, de frente. Cabeza en cuña, hocico largo, orejas altas y ojos almendrados.
+
+# Cuello y pecho
 push graphic-context
 stroke '#3A2E28'
 stroke-width 14
 stroke-linejoin round
-fill '#8C7A69'
-path 'M 230 1040 C 240 880 330 770 512 760 C 694 770 784 880 794 1040 Z'
-fill '#F3E4CD'
-path 'M 380 1040 C 390 900 440 800 512 790 C 584 800 634 900 644 1040 Z'
+fill '#9A8470'
+path 'M 196 1040 C 214 870 320 770 512 750 C 704 770 810 870 828 1040 Z'
+fill '#F1E2C8'
+path 'M 404 1040 C 412 940 452 880 512 872 C 572 880 612 940 620 1040 Z'
 pop graphic-context
 
-# Orejas
+# Orejas altas y estrechas
 push graphic-context
 stroke '#3A2E28'
 stroke-width 14
 stroke-linejoin round
-fill '#7E6C5C'
-path 'M 318 480 L 262 140 Q 270 112 298 126 L 498 330 Z'
-path 'M 706 480 L 762 140 Q 754 112 726 126 L 526 330 Z'
-fill '#EDB9A3'
+fill '#8A7462'
+path 'M 322 440 L 286 92 Q 296 66 322 82 L 470 300 Z'
+path 'M 702 440 L 738 92 Q 728 66 702 82 L 554 300 Z'
 stroke none
-path 'M 338 430 L 300 196 L 450 344 Z'
-path 'M 686 430 L 724 196 L 574 344 Z'
+fill '#F1D9C4'
+path 'M 342 392 L 314 150 L 438 312 Z'
+path 'M 682 392 L 710 150 L 586 312 Z'
 pop graphic-context
 
-# Cabeza
+# Cabeza en cuña con gorguera
 push graphic-context
 stroke '#3A2E28'
 stroke-width 14
 stroke-linejoin round
-fill '#8C7A69'
-path 'M 512 286 C 612 286 700 336 730 430 C 752 500 778 540 770 590 L 806 632 L 754 646 L 776 690 L 716 694 C 680 760 600 796 512 798 C 424 796 344 760 308 694 L 248 690 L 270 646 L 218 632 L 254 590 C 246 540 272 500 294 430 C 324 336 412 286 512 286 Z'
+fill '#9A8470'
+path 'M 512 246 C 604 246 684 288 714 368 C 742 440 764 500 750 560 L 800 604 L 744 616 L 768 664 L 706 654 C 670 720 616 790 592 848 C 572 898 452 898 432 848 C 408 790 354 720 318 654 L 256 664 L 280 616 L 224 604 L 274 560 C 260 500 282 440 310 368 C 340 288 420 246 512 246 Z'
 pop graphic-context
 
-# Mancha oscura de la frente
+# Antifaz claro: mejillas y hocico
 push graphic-context
-fill '#5E4F44'
-path 'M 512 296 C 566 296 606 326 618 380 C 580 398 540 426 512 474 C 484 426 444 398 406 380 C 418 326 458 296 512 296 Z'
+fill '#F1E2C8'
+path 'M 512 482 C 548 482 570 530 580 590 C 636 606 684 626 696 654 C 652 722 602 790 582 844 C 564 882 460 882 442 844 C 422 790 372 722 328 654 C 340 626 388 606 444 590 C 454 530 476 482 512 482 Z'
 pop graphic-context
 
-# Cara clara (mejillas y hocico)
+# Frente oscura y lomo del hocico
 push graphic-context
-fill '#F3E4CD'
-path 'M 512 456 C 562 456 588 504 600 560 C 662 572 712 612 712 660 C 668 744 592 784 512 788 C 432 784 356 744 312 660 C 312 612 362 572 424 560 C 436 504 462 456 512 456 Z'
+fill '#6B5A4C'
+path 'M 512 256 C 568 256 606 292 618 344 C 584 360 552 392 534 454 L 528 520 L 496 520 L 490 454 C 472 392 440 360 406 344 C 418 292 456 256 512 256 Z'
+fill '#B39C86'
+path 'M 496 516 C 500 600 500 690 498 760 L 526 760 C 524 690 524 600 528 516 Z'
 pop graphic-context
 
-# Cejas claras
+# Marcas claras sobre los ojos
 push graphic-context
-fill '#F3E4CD'
-ellipse 428,442 30,17 0,360
-ellipse 596,442 30,17 0,360
+fill '#F1E2C8'
+ellipse 420,418 24,13 0,360
+ellipse 604,418 24,13 0,360
 pop graphic-context
 
-# Ojos contentos
+# Ojos sonrientes
 push graphic-context
 stroke '#2B2321'
 stroke-width 22
 stroke-linecap round
 fill none
-path 'M 382 522 Q 424 474 466 522'
-path 'M 558 522 Q 600 474 642 522'
+path 'M 382 486 Q 424 436 470 480'
+path 'M 642 486 Q 600 436 554 480'
 pop graphic-context
 
-# Coloretes
-push graphic-context
-fill '#F08A8A'
-fill-opacity 0.45
-ellipse 372,596 38,22 0,360
-ellipse 652,596 38,22 0,360
-pop graphic-context
-
-# Boca abierta y lengua
+# Boca abierta y lengua fuera
 push graphic-context
 stroke '#3A2E28'
 stroke-width 12
 stroke-linejoin round
 fill '#5A2630'
-path 'M 432 686 C 444 800 580 800 592 686 C 564 712 532 714 512 700 C 492 714 460 712 432 686 Z'
+path 'M 440 836 C 456 936 568 936 584 836 C 554 860 532 864 512 850 C 492 864 470 860 440 836 Z'
 fill '#F07C8C'
-path 'M 476 716 C 470 800 486 842 512 842 C 538 842 554 800 548 716 C 532 732 492 732 476 716 Z'
+path 'M 482 868 C 476 950 492 992 512 992 C 532 992 548 950 542 868 C 528 880 496 880 482 868 Z'
 pop graphic-context
 push graphic-context
 stroke '#C9566A'
-stroke-width 8
+stroke-width 7
 stroke-linecap round
-line 512,742 512,806
+line 512,890 512,962
 pop graphic-context
 
-# Nariz
+# Nariz en la punta del hocico
 push graphic-context
 fill '#2B2321'
-path 'M 458 604 C 458 578 566 578 566 604 C 566 634 532 660 512 660 C 492 660 458 634 458 604 Z'
+path 'M 472 774 C 472 750 552 750 552 774 C 552 802 530 820 512 820 C 494 820 472 802 472 774 Z'
 fill '#FFFFFF'
 fill-opacity 0.55
-ellipse 492,600 16,8 0,360
+ellipse 497,768 13,6 0,360
 pop graphic-context
 
-# Sonrisa
+# Comisuras sonrientes
 push graphic-context
 stroke '#3A2E28'
 stroke-width 12
 stroke-linecap round
 fill none
-line 512,660 512,684
-path 'M 512 684 C 492 708 452 708 432 684'
-path 'M 512 684 C 532 708 572 708 592 684'
+line 512,820 512,834
+path 'M 512 834 C 494 858 452 860 426 822'
+path 'M 512 834 C 530 858 572 860 598 822'
 pop graphic-context
