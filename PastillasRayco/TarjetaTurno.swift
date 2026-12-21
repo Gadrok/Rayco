@@ -1,95 +1,50 @@
 import SwiftUI
 
-struct TarjetaTurno: View {
+/// Sección de la lista con las pastillas de un turno en un día. Se usa en Hoy y en el detalle de cada día.
+struct SeccionTurno: View {
     @EnvironmentObject private var store: Store
     let turno: Turno
     let fecha: String
+    let ahora: Date
 
-    @State private var confirmar = false
     @State private var aDesmarcar: Medicamento?
-
-    private var dadas: [Toma] {
-        turno.medicamentos.compactMap { store.toma(fecha: fecha, turno: turno, medicamento: $0) }
-    }
-
-    private var completo: Bool { dadas.count == turno.medicamentos.count }
-
-    private var atrasado: Bool {
-        guard !completo, fecha == Fechas.hoy else { return false }
-        let c = Calendar.current.dateComponents([.hour, .minute], from: Date())
-        let ahora = (c.hour ?? 0) * 60 + (c.minute ?? 0)
-        return ahora > Ajustes.minutos(turno) + 30
-    }
-
-    private var colorEstado: Color {
-        if completo { return .green }
-        if atrasado { return .orange }
-        return .accentColor
-    }
-
-    private var textoEstado: String {
-        if completo {
-            let personas = Array(Set(dadas.map(\.dadoPor))).sorted()
-            let ultima = dadas.map(\.hora).max() ?? Date()
-            return "Dadas por \(Avisos.lista(personas)) a las \(Fechas.hora(ultima))"
-        }
-        if dadas.isEmpty {
-            return atrasado ? "Pendiente (hora prevista \(Fechas.textoMinutos(Ajustes.minutos(turno))))"
-                            : "Pendiente · \(Fechas.textoMinutos(Ajustes.minutos(turno)))"
-        }
-        return "Faltan \(turno.medicamentos.count - dadas.count) de \(turno.medicamentos.count)"
-    }
+    @State private var pulsos = 0
+    @State private var tipoPulso: SensoryFeedback = .success
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 12) {
-                Image(systemName: turno.icono)
-                    .font(.title2)
-                    .foregroundStyle(colorEstado)
-                    .frame(width: 32)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(turno.titulo).font(.headline)
-                    Text(textoEstado).font(.subheadline).foregroundStyle(Color.secondary)
-                }
-                Spacer()
-                if completo {
-                    Image(systemName: "checkmark.seal.fill")
-                        .font(.title)
-                        .foregroundStyle(Color.green)
-                }
-            }
-
-            Divider()
-
-            ForEach(turno.medicamentos, id: \.self) { med in
+        let estado = store.estadoTurno(turno, fecha: fecha, ahora: ahora)
+        Section {
+            ForEach(turno.medicamentos) { med in
                 fila(med)
             }
-
-            if !completo {
+            if !estado.completo {
                 Button {
-                    Task { await store.marcar(turno.medicamentos, turno: turno, fecha: fecha) }
+                    vibrar(.success)
+                    store.marcar(turno.medicamentos, turno: turno, fecha: fecha)
                 } label: {
-                    Label(dadas.isEmpty ? "He dado todas" : "Marcar las que faltan",
-                          systemImage: "checkmark.circle.fill")
+                    Label(estado.dadas.isEmpty ? "He dado todas" : "Marcar las que faltan",
+                          systemImage: "checkmark.circle")
+                        .fontWeight(.semibold)
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(atrasado ? Color.orange : Color.accentColor)
+                .tint(estado.atrasado ? Color.orange : Color.accentColor)
                 .controlSize(.large)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 4, trailing: 0))
             }
+        } header: {
+            CabeceraTurno(estado: estado)
         }
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemGroupedBackground)))
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(completo ? Color.green.opacity(0.6) : (atrasado ? Color.orange : Color.clear), lineWidth: 2)
-        )
-        .confirmationDialog("¿Desmarcar esta pastilla?",
-                            isPresented: $confirmar,
+        .sensoryFeedback(trigger: pulsos) { _, _ in tipoPulso }
+        .confirmationDialog(aDesmarcar.map { "¿Desmarcar \($0.nombre)?" } ?? "",
+                            isPresented: Binding(get: { aDesmarcar != nil },
+                                                 set: { if !$0 { aDesmarcar = nil } }),
                             titleVisibility: .visible,
                             presenting: aDesmarcar) { med in
-            Button("Desmarcar \(med.nombre)", role: .destructive) {
-                Task { await store.desmarcar(med, turno: turno, fecha: fecha) }
+            Button("Desmarcar", role: .destructive) {
+                vibrar(.warning)
+                store.desmarcar(med, turno: turno, fecha: fecha)
             }
             Button("Cancelar", role: .cancel) {}
         } message: { _ in
@@ -97,33 +52,107 @@ struct TarjetaTurno: View {
         }
     }
 
+    private func vibrar(_ tipo: SensoryFeedback) {
+        tipoPulso = tipo
+        pulsos += 1
+    }
+
     private func fila(_ med: Medicamento) -> some View {
         let toma = store.toma(fecha: fecha, turno: turno, medicamento: med)
+        let pendienteDeEnvio = store.pendienteDeEnvio(Toma.clave(fecha: fecha, turno: turno, medicamento: med))
         return Button {
             if toma != nil {
                 aDesmarcar = med
-                confirmar = true
             } else {
-                Task { await store.marcar([med], turno: turno, fecha: fecha) }
+                vibrar(.impact(weight: .medium))
+                store.marcar([med], turno: turno, fecha: fecha)
             }
         } label: {
-            HStack(spacing: 12) {
-                Image(systemName: toma != nil ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(toma != nil ? Color.green : Color.secondary)
-                Text(med.nombre)
-                    .foregroundStyle(Color.primary)
-                    .strikethrough(toma != nil, color: Color.secondary)
-                Spacer()
-                if let toma {
-                    Text("\(toma.dadoPor) · \(Fechas.hora(toma.hora))")
-                        .font(.caption)
-                        .foregroundStyle(Color.secondary)
-                }
-            }
-            .padding(.vertical, 4)
-            .contentShape(Rectangle())
+            FilaMedicamento(medicamento: med, toma: toma, pendienteDeEnvio: pendienteDeEnvio)
         }
         .buttonStyle(.plain)
+        .accessibilityHint(toma == nil ? "Toca dos veces para marcarla como dada"
+                                       : "Toca dos veces para desmarcarla")
+    }
+}
+
+struct FilaMedicamento: View {
+    let medicamento: Medicamento
+    let toma: Toma?
+    let pendienteDeEnvio: Bool
+
+    private var detalle: String? {
+        guard let toma else { return nil }
+        if let hora = toma.hora { return "\(toma.dadoPor) a las \(Fechas.hora(hora))" }
+        return toma.dadoPor
+    }
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: toma != nil ? "checkmark.circle.fill" : "circle")
+                .font(.title2)
+                .foregroundStyle(toma != nil ? Color.green : Color.secondary)
+                .contentTransition(.symbolEffect(.replace))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(medicamento.nombre)
+                    .foregroundStyle(.primary)
+                if let detalle {
+                    Text(detalle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 0)
+            if pendienteDeEnvio {
+                Image(systemName: "icloud.and.arrow.up")
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(.vertical, 2)
+        .contentShape(Rectangle())
+        .animation(.snappy, value: toma != nil)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(medicamento.nombre)
+        .accessibilityValue(valorAccesible)
+        .accessibilityAddTraits(toma != nil ? .isSelected : [])
+    }
+
+    private var valorAccesible: String {
+        guard let detalle else { return "Pendiente" }
+        return "Dada por " + detalle + (pendienteDeEnvio ? ", pendiente de enviar" : "")
+    }
+}
+
+struct CabeceraTurno: View {
+    let estado: EstadoTurno
+
+    private var color: Color {
+        if estado.completo { return .green }
+        if estado.atrasado { return .orange }
+        return .secondary
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(alignment: .firstTextBaseline) {
+                Label(estado.turno.titulo, systemImage: estado.turno.icono)
+                    .font(.title3.bold())
+                    .foregroundStyle(.primary)
+                Spacer(minLength: 8)
+                if estado.completo {
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(.green)
+                        .accessibilityHidden(true)
+                }
+            }
+            Text(estado.texto)
+                .font(.subheadline)
+                .foregroundStyle(color)
+        }
+        .textCase(nil)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 }

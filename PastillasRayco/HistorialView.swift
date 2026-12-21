@@ -1,46 +1,85 @@
 import SwiftUI
 
-struct HistorialView: View {
+/// Pestaña Calendario: los últimos 14 días. Desde cada día se pueden corregir las tomas.
+struct CalendarioView: View {
     @EnvironmentObject private var store: Store
-    @Environment(\.dismiss) private var cerrar
+    @State private var ruta: [String] = CalendarioView.rutaInicial
+
+    /// Para las capturas: abre directamente el día de ayer.
+    private static var rutaInicial: [String] {
+        Entorno.pantallaInicial == "dia" ? Array(Fechas.ultimosDias(2).suffix(1)) : []
+    }
 
     var body: some View {
-        NavigationStack {
-            List {
-                ForEach(Fechas.ultimosDias(14), id: \.self) { dia in
-                    NavigationLink {
-                        DiaView(fecha: dia).environmentObject(store)
-                    } label: {
-                        filaDia(dia)
+        NavigationStack(path: $ruta) {
+            TimelineView(.everyMinute) { contexto in
+                let ahora = contexto.date
+                List(Fechas.ultimosDias(store.diasHistorial, desde: ahora), id: \.self) { dia in
+                    NavigationLink(value: dia) {
+                        FilaDia(fecha: dia, ahora: ahora)
+                    }
+                }
+                .navigationTitle("Calendario")
+                .navigationSubtitle("Últimos \(store.diasHistorial) días")
+                .refreshable { await store.sincronizar(completo: true, manual: true) }
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        BotonSincronizacion()
                     }
                 }
             }
-            .navigationTitle("Últimos 14 días")
-            .navigationBarTitleDisplayMode(.inline)
-            .refreshable { await store.refrescar(completo: true) }
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Cerrar") { cerrar() } }
+            .navigationDestination(for: String.self) { dia in
+                DiaView(fecha: dia)
             }
         }
     }
+}
 
-    private func filaDia(_ dia: String) -> some View {
+struct FilaDia: View {
+    @EnvironmentObject private var store: Store
+    let fecha: String
+    let ahora: Date
+
+    var body: some View {
+        let estados = Turno.allCases.map { store.estadoTurno($0, fecha: fecha, ahora: ahora) }
         VStack(alignment: .leading, spacing: 6) {
-            Text(Fechas.diaLegible(dia)).font(.headline)
-            HStack(spacing: 14) {
-                ForEach(Turno.allCases) { turno in
-                    let dadas = turno.medicamentos.filter { store.toma(fecha: dia, turno: turno, medicamento: $0) != nil }.count
-                    let total = turno.medicamentos.count
+            Text(Fechas.diaLegible(fecha, ahora: ahora))
+                .font(.headline)
+            HStack(spacing: 16) {
+                ForEach(estados, id: \.turno) { estado in
                     HStack(spacing: 4) {
-                        Image(systemName: turno.icono)
-                        Image(systemName: dadas == total ? "checkmark.circle.fill" : (dadas == 0 ? "xmark.circle" : "circle.lefthalf.filled"))
+                        Image(systemName: estado.turno.icono)
+                            .foregroundStyle(.secondary)
+                        Image(systemName: icono(estado))
+                            .foregroundStyle(color(estado))
                     }
                     .font(.subheadline)
-                    .foregroundStyle(dadas == total ? Color.green : (dadas == 0 ? Color.secondary : Color.orange))
                 }
             }
         }
         .padding(.vertical, 2)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Fechas.diaLegible(fecha, ahora: ahora))
+        .accessibilityValue(estados.map(textoAccesible).joined(separator: ", "))
+    }
+
+    private func icono(_ e: EstadoTurno) -> String {
+        if e.completo { return "checkmark.circle.fill" }
+        if e.dadas.isEmpty { return e.atrasado ? "xmark.circle.fill" : "circle" }
+        return "circle.lefthalf.filled"
+    }
+
+    private func color(_ e: EstadoTurno) -> Color {
+        if e.completo { return .green }
+        if e.atrasado { return e.dadas.isEmpty ? .red : .orange }
+        return .secondary
+    }
+
+    private func textoAccesible(_ e: EstadoTurno) -> String {
+        let turno = e.turno.titulo.lowercased()
+        if e.completo { return "\(turno) completo" }
+        if e.dadas.isEmpty { return e.atrasado ? "\(turno) sin dar" : "\(turno) pendiente" }
+        return "\(turno) \(e.dadas.count) de \(e.turno.medicamentos.count)"
     }
 }
 
@@ -50,15 +89,22 @@ struct DiaView: View {
     let fecha: String
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 16) {
+        TimelineView(.everyMinute) { contexto in
+            let ahora = contexto.date
+            List {
                 ForEach(Turno.allCases) { turno in
-                    TarjetaTurno(turno: turno, fecha: fecha)
+                    SeccionTurno(turno: turno, fecha: fecha, ahora: ahora)
+                }
+                if fecha < Fechas.hoy(ahora) {
+                    Section {
+                    } footer: {
+                        Text("Las pastillas que marques aquí se guardan con la hora prevista de cada turno.")
+                    }
                 }
             }
-            .padding()
+            .navigationTitle(Fechas.diaLegible(fecha, ahora: ahora))
+            .navigationBarTitleDisplayMode(.inline)
+            .refreshable { await store.sincronizar(completo: true, manual: true) }
         }
-        .background(Color(.systemGroupedBackground))
-        .navigationTitle(Fechas.diaLegible(fecha))
     }
 }
