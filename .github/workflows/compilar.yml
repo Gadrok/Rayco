@@ -1,18 +1,25 @@
 name: Compilar IPA
 on:
   push:
+    branches: ['**']
   workflow_dispatch:
+    inputs:
+      tarea:
+        description: Qué quieres ejecutar
+        type: choice
+        default: compilar
+        options: [compilar, capturas, comparar]
 
 permissions:
   contents: read
 
-concurrency:
-  group: compilar-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   pruebas:
-    name: Pruebas y capturas
+    name: Pruebas
+    if: github.event_name == 'push' || inputs.tarea == 'compilar'
+    concurrency:
+      group: rayco-pruebas-${{ github.event_name == 'push' && github.ref || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'push' && github.ref != 'refs/heads/main' }}
     runs-on: macos-26
     timeout-minutes: 60
     steps:
@@ -33,32 +40,50 @@ jobs:
             -project PastillasRayco.xcodeproj -scheme PastillasRayco \
             -destination "id=$SIMULADOR_UDID" -derivedDataPath build \
             -resultBundlePath resultados/Pruebas.xcresult
-      - name: Capturas de la versión nueva
-        if: always()
-        run: ci/capturas.sh build/Build/Products/Debug-iphonesimulator/PastillasRayco.app capturas despues
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Capturas-despues
-          path: capturas
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: Resultados-pruebas
           path: resultados
 
+  actuales:
+    name: Capturas de la versión actual
+    if: inputs.tarea == 'capturas' || inputs.tarea == 'comparar'
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Elegir Xcode
+        run: ci/elegir_xcode.sh
+      - name: Elegir simulador
+        run: echo "SIMULADOR_UDID=$(ci/simulador.sh)" >> "$GITHUB_ENV"
+      - name: Compilar para pruebas
+        run: |
+          xcodebuild build-for-testing \
+            -project PastillasRayco.xcodeproj -scheme PastillasRayco \
+            -destination "id=$SIMULADOR_UDID" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Capturas de la versión nueva
+        run: ci/capturas.sh build/Build/Products/Debug-iphonesimulator/PastillasRayco.app capturas despues
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Capturas-despues
+          path: capturas
+
   antes:
+    if: inputs.tarea == 'comparar'
     name: Capturas de la versión anterior
     runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Preparar la versión de main con datos de ejemplo
-        run: |
-          git fetch --depth=1 origin main
-          mkdir antes
-          git --work-tree=antes checkout origin/main -- .
-          cd antes && patch -p1 < ../ci/antes_capturas.patch
+      - name: Recuperar la versión anterior al rediseño
+        uses: actions/checkout@v4
+        with:
+          ref: e6ca6e32a91156e1c3ba6ef6a53f7403f547ec50
+          path: antes
+      - name: Preparar datos de ejemplo
+        run: cd antes && patch -p1 < ../ci/antes_capturas.patch
       - name: Elegir Xcode
         run: ci/elegir_xcode.sh
       - name: Compilar la versión anterior para el simulador
@@ -76,6 +101,7 @@ jobs:
           path: capturas
 
   ipa:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.tarea == 'compilar'
     name: IPA sin firmar
     runs-on: macos-26
     timeout-minutes: 40
